@@ -16,7 +16,7 @@ public class ProdutosController : ControllerBase
 
     [HttpGet]
 
-    public async Task<ActionResult<IEnumerable<Produto>>> Listar()
+    public async Task<IActionResult> Listar()
     {
         var produtos = await _context.Produtos.ToListAsync();
         return Ok(produtos);
