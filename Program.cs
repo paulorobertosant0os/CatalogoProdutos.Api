@@ -9,14 +9,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+// SQL Server local por padrão (sem credenciais no repositório).
+// Pode ser sobrescrito por User Secrets: dotnet user-secrets set "ConnectionStrings:Catalogo" "..."
+var connectionString = builder.Configuration.GetConnectionString("Catalogo")
+    ?? @"Server=(localdb)\MSSQLLocalDB;Database=CatalogoProdutos;Integrated Security=True;TrustServerCertificate=True";
+
 builder.Services.AddDbContext<CatalogoContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("Catalogo")));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("PermitirFrontend", builder =>
     {
-        builder.WithOrigins("http://localhost:4200/")
+        builder.WithOrigins("http://localhost:4200")
                .AllowAnyHeader()
                .AllowAnyMethod();
     });

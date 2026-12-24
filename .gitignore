@@ -480,3 +480,18 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# ===== Segurança: nunca versionar credenciais/configurações locais =====
+# Use appsettings.json (sem segredos), appsettings.Example.json e dotnet user-secrets.
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Production.json
+!appsettings.Example.json
+secrets.json
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+!.env.example

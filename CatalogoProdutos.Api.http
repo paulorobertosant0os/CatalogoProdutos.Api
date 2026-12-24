@@ -1,6 +1,28 @@
 @CatalogoProdutos.Api_HostAddress = http://localhost:5053
+@BasicToken = <BASE64_DE_USUARIO:SENHA>
 
-GET {{CatalogoProdutos.Api_HostAddress}}/weatherforecast/
+### Catálogo público
+GET {{CatalogoProdutos.Api_HostAddress}}/api/produtos
 Accept: application/json
 
-###
+### Login (Basic Auth)
+POST {{CatalogoProdutos.Api_HostAddress}}/api/login
+Authorization: Basic {{BasicToken}}
+
+### Listar produtos (admin)
+GET {{CatalogoProdutos.Api_HostAddress}}/api/admin/produtos
+Authorization: Basic {{BasicToken}}
+Accept: application/json
+
+### Criar produto (admin)
+POST {{CatalogoProdutos.Api_HostAddress}}/api/admin/produtos
+Authorization: Basic {{BasicToken}}
+Content-Type: application/json
+
+{
+  "nome": "Produto de exemplo",
+  "preco": 99.90,
+  "categoria": "Geral",
+  "imageUrl": "",
+  "disponivel": true
+}

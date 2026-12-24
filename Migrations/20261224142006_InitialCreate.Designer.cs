@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CatalogoProdutos.Api.Migrations
 {
     [DbContext(typeof(CatalogoContext))]
-    [Migration("20261122215312_InitialCreate")]
+    [Migration("20261224142006_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
